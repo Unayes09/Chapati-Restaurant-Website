@@ -3,11 +3,28 @@ import { useLanguage } from '../LanguageContext';
 import logo from '../assets/chapati.jpeg';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [isSending, setIsSending] = useState(false);
   const [sendResult, setSendResult] = useState('');
   const clearStatusTimerRef = useRef(null);
+  const openingInfo = lang === 'fr'
+    ? {
+        intro: 'Chaque semaine, nous vous accueillons midi et soir a Saint-Malo.',
+        groups: [
+          ['Lundi a mercredi', '11h30 - 14h30, puis 18h30 - 23h00'],
+          ['Jeudi a samedi', '11h30 - 14h30, puis 18h30 - 00h00'],
+          ['Dimanche', '11h30 - 14h30, puis 18h30 - 23h00'],
+        ],
+      }
+    : {
+        intro: 'Every week, we welcome you for lunch and dinner in Saint-Malo.',
+        groups: [
+          ['Monday to Wednesday', '11:30 - 14:30, then 18:30 - 23:00'],
+          ['Thursday to Saturday', '11:30 - 14:30, then 18:30 - 00:00'],
+          ['Sunday', '11:30 - 14:30, then 18:30 - 23:00'],
+        ],
+      };
 
   const goToMenu = (e) => {
     e.preventDefault();
@@ -198,18 +215,20 @@ const Footer = () => {
                 <span>{t.contact.info.address}</span>
               </div>
               {t.contact.info.hours && (
-                <div className="info-item-footer">
+                <div className="info-item-footer info-item-footer-hours">
                   <span className="icon">⏰</span>
-                  <span>
-                    {t.contact.info.hoursTitle}
-                    <br />
-                    {t.contact.info.hours.map((line, index) => (
-                      <span key={index}>
-                        {line}
-                        <br />
-                      </span>
-                    ))}
-                  </span>
+                  <div className="opening-hours-story">
+                    <strong>{t.contact.info.hoursTitle}</strong>
+                    <p>{openingInfo.intro}</p>
+                    <div className="opening-hours-groups">
+                      {openingInfo.groups.map(([days, time]) => (
+                        <div className="opening-hours-row" key={days}>
+                          <span>{days}</span>
+                          <b>{time}</b>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

@@ -6,6 +6,7 @@ import biryani from '../assets/biriyani.png';
 import feast from '../assets/chapati_food.png';
 import photo1 from '../assets/photo_1.jpeg';
 import photo2 from '../assets/photo_2.jpeg';
+import thali from '../assets/thali.jpeg';
 import blog1 from '../assets/blog_1.jfif';
 import blog2 from '../assets/blog_2.jfif';
 
@@ -36,6 +37,10 @@ const Landing = () => {
     ],
     taste: 'A first taste of what is coming',
     cta: 'Reserve a table',
+    thaliLabel: 'Lunch special',
+    thaliTitle: 'Thali du midi',
+    thaliBody: 'A balanced lunch plate of Indian flavours: butter chicken, basmati rice, dal, saag and onion bhaji, with a vegetarian thali also available.',
+    thaliMeta: ['14.95 EUR', 'Lunch only', 'Homemade', 'Selected spices'],
     letterTitle: 'A warm welcome, every day',
     letterLeft: ['We are delighted to welcome you all week long, for lunch and dinner.', 'Our kitchen brings together Indian street-food favourites, generous portions and recipes made with care.'],
     letterRight: ['What matters most to us is that you leave happy: welcomed with warmth and delighted by every flavour.', 'We look forward to sharing a beautiful moment around our table.'],
@@ -92,6 +97,10 @@ const Landing = () => {
     ],
     taste: 'Un avant-goût de ce qui arrive',
     cta: 'Réserver une table',
+    thaliLabel: 'Special midi',
+    thaliTitle: 'Thali du midi',
+    thaliBody: 'Un plateau genereux et equilibre autour des saveurs indiennes : butter chicken, riz basmati, dal, saag et onion bhaji. Une version vegetarienne est aussi disponible.',
+    thaliMeta: ['14.95 EUR', 'Uniquement le midi', 'Fait maison', 'Epices selectionnees'],
     letterTitle: 'Un accueil chaleureux, chaque jour',
     letterLeft: ['Nous sommes heureux de vous accueillir toute la semaine, le midi comme le soir.', 'Notre cuisine rassemble les incontournables de la street food indienne, des portions généreuses et des recettes préparées avec soin.'],
     letterRight: ['Notre souhait est simple : que vous repartiez heureux, touchés par notre accueil et séduits par chaque saveur.', 'Nous avons hâte de partager un beau moment autour de notre table.'],
@@ -157,6 +166,24 @@ const Landing = () => {
           <div className="launch-opening reveal-four"><span className="pulse-dot" /> <strong>{copy.service}</strong><i /> {copy.date}</div>
         </div>
         <div className="hero-scroll-cue"><span>Scroll to discover</span><i /></div>
+      </section>
+
+      <section className="special-dish-showcase">
+        <div className="container">
+          <div className="special-dish-grid">
+            <div className="special-dish-copy">
+              <p className="special-dish-label">{copy.thaliLabel}</p>
+              <h2>{copy.thaliTitle}</h2>
+              <p>{copy.thaliBody}</p>
+              <div className="special-dish-tags">
+                {copy.thaliMeta.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </div>
+            <div className="special-dish-media">
+              <img src={thali} alt="Chapati thali lunch special poster" />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="launch-letter">
