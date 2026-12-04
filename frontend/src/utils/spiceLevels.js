@@ -84,19 +84,25 @@ export const normalizeSauces = (item) => {
 /** Build order label sent to API (includes spice per portion + sauce per portion). */
 export const appendSpiceToLabel = (item, isFr) => {
   let label = item.label;
-  // Menu Naan Sandwich bundle label already includes "Sauce: …"
   const isBundle =
     typeof item.id === 'string' &&
     (item.id.startsWith('menu-naan-1495__') || item.id.startsWith('menu-naan-1595__'));
-  if (itemNeedsSauce(item.id) && !isBundle) {
+  if (itemNeedsSauce(item.id)) {
     const q = item.qty || 1;
     const sauces = [...(item.sauces || [])];
     while (sauces.length < q) sauces.push(DEFAULT_SAUCE);
     const slice = sauces.slice(0, q);
     const distinct = Array.from(new Set(slice));
     if (distinct.length === 1) {
-      label = `${label} (${getSauceLabel(slice[0], isFr)})`;
+      if (isBundle) {
+        // Bundle labels already include the single selected sauce.
+      } else {
+        label = `${label} (${getSauceLabel(slice[0], isFr)})`;
+      }
     } else {
+      if (isBundle) {
+        label = label.replace(/,\s*Sauce:\s*[^,]+(?=,\s*Boisson:|$)/i, '');
+      }
       const parts = slice.map((code, idx) =>
         `${isFr ? 'Portion' : 'Unit'} ${idx + 1}: ${getSauceLabel(code, isFr)}`,
       );

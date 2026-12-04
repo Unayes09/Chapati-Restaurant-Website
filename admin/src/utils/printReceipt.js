@@ -1,4 +1,4 @@
-import { formatItemLabelForDisplay } from './spiceLevels.js';
+import { formatItemLabelForDisplay, formatSauceDetailsForDisplay } from './spiceLevels.js';
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -32,10 +32,11 @@ export const buildReceiptHtml = (b, { isFr = false, t = (k) => k } = {}) => {
       const price = Number(it.price) || 0;
       const line = price * qty;
       const label = escapeHtml(formatItemLabelForDisplay(it.label, isFr) || '-');
+      const sauceDetails = formatSauceDetailsForDisplay(it, isFr);
       return (
         `<tr>` +
         `<td class="qty">${qty}x</td>` +
-        `<td class="name">${label}</td>` +
+        `<td class="name">${label}${sauceDetails ? `<div class="item-detail">${escapeHtml(sauceDetails)}</div>` : ''}</td>` +
         `<td class="amt">${line > 0 ? '€' + line.toFixed(2) : '€0.00'}</td>` +
         `</tr>`
       );
@@ -77,6 +78,7 @@ export const buildReceiptHtml = (b, { isFr = false, t = (k) => k } = {}) => {
     'border-bottom:1px dotted #cbd5e1;}',
     'td.qty{width:48px;font-weight:700;}',
     'td.name{word-break:break-word;}',
+    '.item-detail{font-size:15px;font-weight:700;margin-top:3px;}',
     'td.amt{text-align:right;white-space:nowrap;font-weight:600;}',
     '.total-row{display:flex;justify-content:space-between;align-items:baseline;',
     'font:700 22px Arial,Helvetica,sans-serif;margin-top:14px;padding-top:10px;',

@@ -1405,6 +1405,13 @@ body {
   line-height: 1.35;
 }
 
+.booking-row-item-name small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+  font-weight: 700;
+}
+
 .booking-row-item-right {
   color: var(--text-muted);
   white-space: nowrap;

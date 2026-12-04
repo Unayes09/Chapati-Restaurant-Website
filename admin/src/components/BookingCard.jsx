@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useAdminLanguage } from '../AdminLanguageContext.jsx';
 import { buildReceiptHtml, printReceiptSilently } from '../utils/printReceipt.js';
-import { formatItemLabelForDisplay } from '../utils/spiceLevels.js';
+import { formatItemLabelForDisplay, formatSauceDetailsForDisplay } from '../utils/spiceLevels.js';
 
 const escapeHtml = (value) => {
   if (value == null) return '';
@@ -243,6 +243,9 @@ const BookingCard = ({ booking, onReceive, onReject, onCollected }) => {
                       <span className="booking-row-item-qty">{item.qty}x</span>
                       <span className="booking-row-item-name">
                         {formatItemLabelForDisplay(item.label, isFr)}
+                        {formatSauceDetailsForDisplay(item, isFr) ? (
+                          <small>{formatSauceDetailsForDisplay(item, isFr)}</small>
+                        ) : null}
                       </span>
                     </div>
                     <div className="booking-row-item-right">

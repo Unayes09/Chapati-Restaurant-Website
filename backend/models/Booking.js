@@ -55,6 +55,9 @@ const bookingSchema = new mongoose.Schema({
       label: { type: String, required: true },
       price: { type: Number }, // Not mandatory for all items
       qty: { type: Number, required: true },
+      sauce: { type: String },
+      sauces: [{ type: String }],
+      spiceLevels: [{ type: String }],
     }
     ],
     default: [],

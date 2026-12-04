@@ -137,11 +137,12 @@ const FullMenu = () => {
     });
   };
 
-  const upsertItem = (id, label, price) => {
+  const upsertItem = (id, label, price, options = {}) => {
     setCart((prev) => {
       const existing = prev[id];
       const needs = itemNeedsSpice(id);
       const needsSauce = itemNeedsSauce(id);
+      const defaultSauce = options.sauce || DEFAULT_SAUCE;
       const nextQty = existing?.qty ?? 1;
       let spiceLevels;
       if (needs) {
@@ -174,7 +175,7 @@ const FullMenu = () => {
       if (needsSauce) {
         entry.sauces = Array.isArray(prevSauces) && prevSauces.length === nextQty
           ? prevSauces
-          : Array(nextQty).fill(DEFAULT_SAUCE);
+          : Array(nextQty).fill(defaultSauce);
       }
       return { ...prev, [id]: entry };
     });
@@ -346,12 +347,12 @@ const FullMenu = () => {
   );
 
   const naan1495CartId = useMemo(
-    () => `menu-naan-1495__${naan1495Choice}__${naan1495Drink}`,
-    [naan1495Choice, naan1495Drink],
+    () => `menu-naan-1495__${naan1495Choice}__${naan1495Drink}__${naan1495Sauce}`,
+    [naan1495Choice, naan1495Drink, naan1495Sauce],
   );
   const naan1595CartId = useMemo(
-    () => `menu-naan-1595__${naan1595Choice}__${naan1595Drink}`,
-    [naan1595Choice, naan1595Drink],
+    () => `menu-naan-1595__${naan1595Choice}__${naan1595Drink}__${naan1595Sauce}`,
+    [naan1595Choice, naan1595Drink, naan1595Sauce],
   );
 
   const totalItems = useMemo(
@@ -590,7 +591,6 @@ const FullMenu = () => {
                         className="full-menu-bundle-select"
                         value={naan1495Sauce}
                         onChange={(e) => {
-                          clearNaanMenuFromCart('1495');
                           setNaan1495Sauce(e.target.value);
                         }}
                       >
@@ -630,7 +630,7 @@ const FullMenu = () => {
                       <button
                         type="button"
                         className="full-menu-bundle-btn"
-                        onClick={() => upsertItem(naan1495CartId, naan1495Label, 14.95)}
+                        onClick={() => upsertItem(naan1495CartId, naan1495Label, 14.95, { sauce: naan1495Sauce })}
                       >
                         {isFr ? 'Ajouter' : 'Add'}
                       </button>
@@ -665,7 +665,6 @@ const FullMenu = () => {
                         className="full-menu-bundle-select"
                         value={naan1595Sauce}
                         onChange={(e) => {
-                          clearNaanMenuFromCart('1595');
                           setNaan1595Sauce(e.target.value);
                         }}
                       >
@@ -705,7 +704,7 @@ const FullMenu = () => {
                       <button
                         type="button"
                         className="full-menu-bundle-btn"
-                        onClick={() => upsertItem(naan1595CartId, naan1595Label, 15.95)}
+                        onClick={() => upsertItem(naan1595CartId, naan1595Label, 15.95, { sauce: naan1595Sauce })}
                       >
                         {isFr ? 'Ajouter' : 'Add'}
                       </button>
